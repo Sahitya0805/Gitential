@@ -31,9 +31,9 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
           className="text-5xl sm:text-7xl lg:text-9xl font-black tracking-tighter leading-none text-balance italic uppercase"
         >
-          Go <span className="text-primary glow-text">Beyond</span>
-          <div className="h-6 sm:h-8 lg:h-12" />
-          The <span className="text-accent glow-text-yellow">Code</span>
+          Go <span className="text-primary">Beyond</span>
+          <br />
+          The <span className="text-primary">Code</span>
         </motion.h1>
 
         <motion.p

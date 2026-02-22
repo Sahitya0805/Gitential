@@ -383,7 +383,7 @@ function MultiCompareView({ results, usernames }: { results: any[]; usernames: s
                       <XAxis dataKey="name" tick={{ fill: "oklch(0.55 0.02 250)", fontSize: 11 }} axisLine={false} tickLine={false} />
                       <YAxis hide />
                       <Tooltip
-                        cursor={{ fill: "oklch(0.16 0.015 260)" }}
+                        cursor={{ fill: "rgba(255,255,255,0.05)" }}
                         contentStyle={{
                           backgroundColor: "oklch(0.12 0.015 260)",
                           border: "1px solid oklch(0.2 0.015 260)",

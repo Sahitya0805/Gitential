@@ -192,84 +192,96 @@ function generateInsights(
   const reposWithDesc = ownRepos.filter((r) => r.description);
   const reposWithTopics = ownRepos.filter((r) => r.topics && r.topics.length > 0);
 
+  // Positive / Personalized Insights
+  if (totalStars > 0) {
+    insights.push({
+      category: "Impact",
+      title: "Community Recognition",
+      description: `${user.login}'s public repositories have gathered ${totalStars} star${totalStars > 1 ? 's' : ''}, showing clear value to the open-source community.`,
+      priority: "high",
+    });
+  }
+
+  if (user.followers > 0) {
+    insights.push({
+      category: "Influence",
+      title: "Growing Audience",
+      description: `With ${user.followers} follower${user.followers > 1 ? 's' : ''}, ${user.login} is building a network of developers interested in their work.`,
+      priority: "medium",
+    });
+  }
+
+  if (languages.length > 0) {
+    const topLangs = languages.slice(0, 3).map((l) => l.name);
+    insights.push({
+      category: "Expertise",
+      title: topLangs.length >= 3 ? "Versatile Polyglot" : "Focused Specialist",
+      description: `Primary technical stack includes ${topLangs.join(", ")}. Strong specialization in these ecosystems drives project quality.`,
+      priority: "high",
+    });
+  }
+
+  if (activity.totalEvents > 20) {
+    insights.push({
+      category: "Momentum",
+      title: "Highly Active Contributor",
+      description: `Registered ${activity.totalEvents} events recently, indicating a strong, consistent rhythm of shipping code.`,
+      priority: "high",
+    });
+  }
+
+  if (ownRepos.length >= 5) {
+    insights.push({
+      category: "Portfolio",
+      title: "Prolific Creator",
+      description: `Maintains ${ownRepos.length} original public repositories, demonstrating a strong drive to build and share projects.`,
+      priority: "medium",
+    });
+  }
+
+  // Constructive Feedback (Only added if we don't have enough positive insights, or mixed in at lower priority)
   if (!user.bio) {
     insights.push({
       category: "Profile",
-      title: "Add a bio to your profile",
-      description: "A compelling bio helps others understand your expertise and interests. This is the first thing contributors and recruiters see.",
-      priority: "high",
-    });
-  }
-  if (!user.blog) {
-    insights.push({
-      category: "Profile",
-      title: "Add a website or portfolio link",
-      description: "Link to your portfolio, blog, or personal site to showcase your work beyond code repositories.",
-      priority: "medium",
-    });
-  }
-  if (reposWithDesc.length < ownRepos.length * 0.5) {
-    insights.push({
-      category: "Repository Quality",
-      title: "Add descriptions to your repositories",
-      description: `Only ${reposWithDesc.length} of ${ownRepos.length} repositories have descriptions. Clear descriptions improve discoverability and make your work more professional.`,
-      priority: "high",
-    });
-  }
-  if (reposWithTopics.length < ownRepos.length * 0.3) {
-    insights.push({
-      category: "Repository Quality",
-      title: "Add topics to your repositories",
-      description: "Topics help others discover your projects and show the technologies you use. They are essential for open-source visibility.",
-      priority: "medium",
-    });
-  }
-  if (languages.length >= 3) {
-    insights.push({
-      category: "Skills",
-      title: "Strong polyglot developer",
-      description: `You work with ${languages.length} languages. Your top languages are ${languages.slice(0, 3).map((l) => l.name).join(", ")}. Consider deepening expertise in your primary language.`,
+      title: "Profile Optimization Available",
+      description: `Adding a bio would help visitors immediately understand ${user.login}'s expertise and current focus.`,
       priority: "low",
     });
   }
-  if (totalStars < 10) {
+
+  if (reposWithDesc.length < ownRepos.length * 0.5 && ownRepos.length > 0) {
     insights.push({
-      category: "Community",
-      title: "Grow your project visibility",
-      description: "Consider contributing to popular projects, writing about your work, and sharing your projects on social media and developer communities.",
-      priority: "medium",
+      category: "Repository Quality",
+      title: "Documentation Opportunity",
+      description: `Only ${reposWithDesc.length} of ${ownRepos.length} repositories have descriptions. Adding these improves discoverability.`,
+      priority: "low",
     });
   }
-  if (activity.totalEvents < 20) {
-    insights.push({
-      category: "Consistency",
-      title: "Increase contribution frequency",
-      description: "Regular contributions show dedication and growth. Try setting a goal of contributing at least a few times per week, even small commits count.",
-      priority: "high",
-    });
-  }
+
   const pushEvents = activity.eventTypes["PushEvent"] || 0;
   const prEvents = (activity.eventTypes["PullRequestEvent"] || 0) + (activity.eventTypes["PullRequestReviewEvent"] || 0);
-  const issueEvents = (activity.eventTypes["IssuesEvent"] || 0) + (activity.eventTypes["IssueCommentEvent"] || 0);
 
-  if (prEvents === 0) {
+  if (prEvents > 0) {
     insights.push({
       category: "Collaboration",
-      title: "Start making pull requests",
-      description: "Pull requests show collaboration skills. Find projects you use and submit improvements, bug fixes, or documentation updates.",
+      title: "Active Team Player",
+      description: `Engaged in peer review and pull requests, showing strong collaboration skills in distributed teams.`,
       priority: "high",
     });
-  }
-  if (issueEvents === 0 && pushEvents > 5) {
+  } else if (pushEvents > 10) {
     insights.push({
-      category: "Community",
-      title: "Engage with issues",
-      description: "Participating in issues shows you are an active community member. Help triage bugs, answer questions, or suggest features.",
-      priority: "medium",
+      category: "Workflow",
+      title: "Independent Contributor",
+      description: `High volume of direct pushes. Exploring pull request workflows could enhance open-source collaboration.`,
+      priority: "low",
     });
   }
 
-  return insights;
+  // Sort insights: prioritize high, then medium, then low to ensure the most impactful (usually positive/personalized) ones appear top 3
+  return insights.sort((a, b) => {
+    const pVal = { high: 3, medium: 2, low: 1 };
+    return pVal[b.priority] - pVal[a.priority];
+  });
 }
 
 function generateRecommendations(languages: ReturnType<typeof analyzeLanguages>, repos: GitHubRepo[]) {

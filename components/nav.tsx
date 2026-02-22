@@ -102,7 +102,7 @@ export function Nav() {
             </svg>
           </div>
 
-          <div className="flex flex-col ml-6 pt-1 overflow-hidden relative z-10">
+          <div className="flex flex-col ml-1 pt-1 overflow-hidden relative z-10">
             <span className="text-[28px] leading-[0.8] font-black italic tracking-tighter uppercase relative drop-shadow-md">
               <span className="text-foreground transition-all duration-500">GIT</span>
               <span className="text-primary transition-all duration-500">ENTIAL</span>
