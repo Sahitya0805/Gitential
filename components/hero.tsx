@@ -23,17 +23,7 @@ export function Hero() {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center px-4 pt-20">
       <div className="w-full text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6"
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-accent/10 text-accent border border-accent/20 glow-box-yellow">
-            <Sparkles className="w-3.5 h-3.5" />
-            AI-Powered Developer Analytics
-          </span>
-        </motion.div>
+
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
@@ -42,7 +32,7 @@ export function Hero() {
           className="text-5xl sm:text-7xl lg:text-9xl font-black tracking-tighter leading-none text-balance italic uppercase"
         >
           Go <span className="text-primary glow-text">Beyond</span>
-          <br />
+          <div className="h-6 sm:h-8 lg:h-12" />
           The <span className="text-accent glow-text-yellow">Code</span>
         </motion.h1>
 

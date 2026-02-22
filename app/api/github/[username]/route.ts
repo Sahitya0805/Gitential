@@ -301,12 +301,35 @@ function generateRecommendations(languages: ReturnType<typeof analyzeLanguages>,
     Java: [
       { name: "Spring Boot", reason: "Enterprise framework with many contribution areas", url: "https://github.com/spring-projects/spring-boot", difficulty: "Intermediate" },
     ],
+    HTML: [
+      { name: "Web Starter Kit", reason: "Boilerplate & Tooling for Multi-Device Web Development", url: "https://github.com/google/web-starter-kit", difficulty: "Beginner" },
+      { name: "HTML5 Boilerplate", reason: "A professional front-end template for building fast web apps", url: "https://github.com/h5bp/html5-boilerplate", difficulty: "Intermediate" }
+    ],
+    CSS: [
+      { name: "Tailwind CSS", reason: "A utility-first CSS framework for rapid UI development", url: "https://github.com/tailwindlabs/tailwindcss", difficulty: "Intermediate" },
+      { name: "Animate.css", reason: "A cross-browser library of CSS animations", url: "https://github.com/animate-css/animate.css", difficulty: "Beginner" }
+    ],
+    "C++": [
+      { name: "Electron", reason: "Build cross-platform desktop apps with web technologies", url: "https://github.com/electron/electron", difficulty: "Advanced" },
+      { name: "Godot Engine", reason: "Multi-platform 2D and 3D game engine", url: "https://github.com/godotengine/godot", difficulty: "Advanced" }
+    ],
+    C: [
+      { name: "Linux", reason: "The Linux kernel is always looking for new contributors", url: "https://github.com/torvalds/linux", difficulty: "Advanced" },
+      { name: "Redis", reason: "In-memory database that is widely used", url: "https://github.com/redis/redis", difficulty: "Advanced" }
+    ]
   };
 
   for (const lang of topLangs) {
     if (projectMap[lang]) {
-      projectRecommendations.push(...projectMap[lang]);
+      projectRecommendations.push(...projectMap[lang].slice(0, 1));
     }
+  }
+
+  // Add recommendations based on repos
+  if (repos.length > 10) {
+    projectRecommendations.push({ name: "Kubernetes", reason: "Based on your active coding profile, this large-scale orchestrator is a good challenge", url: "https://github.com/kubernetes/kubernetes", difficulty: "Advanced" });
+  } else {
+    projectRecommendations.push({ name: "First Contributions", reason: "Perfect starting point based on your current project volume", url: "https://github.com/firstcontributions/first-contributions", difficulty: "Beginner" });
   }
 
   if (projectRecommendations.length === 0) {
@@ -316,7 +339,7 @@ function generateRecommendations(languages: ReturnType<typeof analyzeLanguages>,
     );
   }
 
-  return { projects: projectRecommendations, topics: topicSet.slice(0, 10) };
+  return { projects: projectRecommendations.slice(0, 4), topics: topicSet.slice(0, 10) };
 }
 
 function getOpportunities(
@@ -512,11 +535,11 @@ const demoMocks: Record<string, any> = {
     user: { login: "defunkt", name: "Chris Wanstrath", avatar_url: "https://avatars.githubusercontent.com/u/2?v=4", bio: "GitHub Cofounder.", public_repos: 107, followers: 21500, following: 210, html_url: "https://github.com/defunkt" },
     stats: { totalRepos: 107, totalStars: 95000, totalForks: 12000, totalFollowers: 21500, accountAge: 17, overallScore: 95, consistencyScore: 88, diversityScore: 92, impactScore: 96, collaborationScore: 90 }
   },
-  sujanyd: {
+  mock_user: {
     "isGhost": false,
     "user": {
-      "login": "sujanyd",
-      "name": "sujanyd",
+      "login": "mock_user",
+      "name": "mock_user",
       "avatar_url": "https://avatars.githubusercontent.com/u/228856276?v=4",
       "bio": null,
       "company": null,
@@ -527,7 +550,7 @@ const demoMocks: Record<string, any> = {
       "followers": 0,
       "following": 0,
       "created_at": "2025-08-27T03:46:06Z",
-      "html_url": "https://github.com/sujanyd"
+      "html_url": "https://github.com/mock_user"
     },
     "stats": {
       "totalRepos": 9,
@@ -573,7 +596,7 @@ const demoMocks: Record<string, any> = {
       {
         "name": "immersethe_unseen",
         "description": null,
-        "url": "https://github.com/sujanyd/immersethe_unseen",
+        "url": "https://github.com/mock_user/immersethe_unseen",
         "language": null,
         "stars": 0,
         "forks": 0,
@@ -584,7 +607,7 @@ const demoMocks: Record<string, any> = {
       {
         "name": "Some-of-my-projects",
         "description": "Maje maje me banaya tha",
-        "url": "https://github.com/sujanyd/Some-of-my-projects",
+        "url": "https://github.com/mock_user/Some-of-my-projects",
         "language": "HTML",
         "stars": 0,
         "forks": 0,
@@ -595,7 +618,7 @@ const demoMocks: Record<string, any> = {
       {
         "name": "suman",
         "description": null,
-        "url": "https://github.com/sujanyd/suman",
+        "url": "https://github.com/mock_user/suman",
         "language": "HTML",
         "stars": 0,
         "forks": 0,
@@ -606,7 +629,7 @@ const demoMocks: Record<string, any> = {
       {
         "name": "javascript",
         "description": null,
-        "url": "https://github.com/sujanyd/javascript",
+        "url": "https://github.com/mock_user/javascript",
         "language": "JavaScript",
         "stars": 0,
         "forks": 0,
@@ -617,7 +640,7 @@ const demoMocks: Record<string, any> = {
       {
         "name": "SnW_website",
         "description": null,
-        "url": "https://github.com/sujanyd/SnW_website",
+        "url": "https://github.com/mock_user/SnW_website",
         "language": "HTML",
         "stars": 0,
         "forks": 0,
@@ -628,7 +651,7 @@ const demoMocks: Record<string, any> = {
       {
         "name": "cultfit",
         "description": null,
-        "url": "https://github.com/sujanyd/cultfit",
+        "url": "https://github.com/mock_user/cultfit",
         "language": "HTML",
         "stars": 0,
         "forks": 0,

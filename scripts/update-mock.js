@@ -16,8 +16,8 @@ const user = {
     html_url: "https://github.com/sujanyd"
 };
 
-const repos = require("../sujanyd_repos.json");
-const events = require("../sujanyd_events.json");
+const repos = require("../mock_repos.json");
+const events = require("../mock_events.json");
 
 const ownRepos = repos.filter(r => !r.fork);
 const totalStars = ownRepos.reduce((s, r) => s + r.stargazers_count, 0);
